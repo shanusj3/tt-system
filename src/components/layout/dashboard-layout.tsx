@@ -42,8 +42,10 @@ import {
   DropdownMenuSeparator
 } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useRole, UserRole } from "@/context/RoleContext";
+import { usePathname, useRouter } from "next/navigation";
+import { useRole } from "@/context/RoleContext";
+import { signOut } from "firebase/auth";
+import { useAuth } from "@/firebase";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: ["SUPER_ADMIN", "SHOP_OWNER", "SERVICE_ADVISOR", "TECHNICIAN"] },
@@ -56,9 +58,20 @@ const navigation = [
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { role, setRole } = useRole();
+  const auth = useAuth();
 
   const filteredNav = navigation.filter(item => item.roles.includes(role));
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push("/login");
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  };
 
   return (
     <SidebarProvider>
@@ -122,7 +135,11 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton className="text-destructive hover:text-destructive" tooltip="Logout">
+              <SidebarMenuButton 
+                className="text-destructive hover:text-destructive" 
+                tooltip="Logout"
+                onClick={handleLogout}
+              >
                 <LogOut className="w-5 h-5" />
                 <span>Logout</span>
               </SidebarMenuButton>
