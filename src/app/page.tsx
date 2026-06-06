@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Smartphone, CheckCircle, Zap, Shield, ChevronRight, UserCircle } from "lucide-react";
+import { Smartphone, ChevronRight, UserCircle, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function LandingPage() {
@@ -21,10 +21,10 @@ export default function LandingPage() {
           <Link href="/portal" className="hover:text-primary transition-colors">Track Repair</Link>
         </div>
         <div className="flex items-center gap-4">
-          <Link href="/dashboard">
+          <Link href="/login">
             <Button variant="ghost" className="hidden sm:flex">Login</Button>
           </Link>
-          <Link href="/dashboard">
+          <Link href="/login">
             <Button className="bg-primary text-white hover:bg-primary/90 px-6">Get Started</Button>
           </Link>
         </div>
@@ -48,10 +48,10 @@ export default function LandingPage() {
               FixFlow is the all-in-one SaaS platform to manage tickets, technicians, inventory, and billing for mobile and laptop repair businesses.
             </p>
             
-            <Card className="bg-secondary/20 border-primary/20 max-w-md">
+            <Card className="bg-secondary/20 border-primary/20 max-w-md shadow-2xl">
               <CardContent className="p-4 space-y-3">
                 <p className="text-xs font-bold uppercase text-primary flex items-center gap-2">
-                  <UserCircle className="w-4 h-4" /> Demo User Roles
+                  <UserCircle className="w-4 h-4" /> Try with Demo Roles
                 </p>
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
                   <div className="p-2 bg-background/50 rounded border border-border">
@@ -71,13 +71,13 @@ export default function LandingPage() {
                     Repair Queue
                   </div>
                 </div>
-                <p className="text-[10px] text-muted-foreground italic">Use the role switcher in the dashboard to toggle views.</p>
+                <p className="text-[10px] text-muted-foreground italic">Role-specific dashboards are available instantly after login.</p>
               </CardContent>
             </Card>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Link href="/dashboard">
-                <Button className="h-14 px-8 bg-primary text-white hover:bg-primary/90 text-lg font-bold w-full sm:w-auto gap-2">
+              <Link href="/login">
+                <Button className="h-14 px-8 bg-primary text-white hover:bg-primary/90 text-lg font-bold w-full sm:w-auto gap-2 shadow-lg shadow-primary/20 transition-transform hover:scale-[1.02] active:scale-[0.98]">
                   Launch Dashboard <ChevronRight className="w-5 h-5" />
                 </Button>
               </Link>
@@ -85,11 +85,12 @@ export default function LandingPage() {
           </div>
           
           <div className="relative">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm shadow-2xl">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm shadow-2xl relative">
+              <div className="absolute -top-4 -right-4 w-24 h-24 bg-accent/30 blur-[40px] rounded-full animate-pulse" />
               <img 
                 src="https://picsum.photos/seed/fixflow_hero/800/600" 
                 alt="Dashboard Preview" 
-                className="rounded-lg shadow-2xl"
+                className="rounded-lg shadow-2xl border border-white/5"
                 data-ai-hint="software dashboard"
               />
             </div>
