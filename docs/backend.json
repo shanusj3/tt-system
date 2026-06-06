@@ -1,0 +1,65 @@
+
+{
+  "entities": {
+    "Tenant": {
+      "title": "Tenant",
+      "description": "Represents a shop or business using the platform.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "subscriptionPlan": { "type": "string", "enum": ["Starter", "Professional", "Enterprise"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "expired"] },
+        "expiryDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subscriptionPlan", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user profile within a tenant or global super admin.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "description": "Null for Super Admins" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "SHOP_OWNER", "SERVICE_ADVISOR", "TECHNICIAN"] },
+        "name": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["role", "name", "email"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "A repair request.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string" },
+        "ticketNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["Received", "Diagnosis", "Waiting Approval", "Approved", "Repair In Progress", "Ready For Pickup", "Delivered", "Cancelled"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "assignedTechnicianId": { "type": "string" },
+        "issue": { "type": "string" },
+        "diagnosis": { "type": "string" },
+        "estimatedCost": { "type": "number" }
+      },
+      "required": ["tenantId", "ticketNumber", "status"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/tenants/{tenantId}": {
+      "schema": "Tenant",
+      "description": "Tenant settings and subscription data."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and role assignments."
+    },
+    "/tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "Repair tickets for a tenant."
+    }
+  }
+}
