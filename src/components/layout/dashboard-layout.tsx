@@ -15,7 +15,8 @@ import {
   Search,
   Bell,
   Cpu,
-  ChevronDown
+  ChevronDown,
+  Building2
 } from "lucide-react";
 import { 
   Sidebar, 
@@ -49,6 +50,7 @@ import { useAuth } from "@/firebase";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: ["SUPER_ADMIN", "SHOP_OWNER", "SERVICE_ADVISOR", "TECHNICIAN"] },
+  { name: "Tenants", href: "/tenants", icon: Building2, roles: ["SUPER_ADMIN"] },
   { name: "Tickets", href: "/tickets", icon: Ticket, roles: ["SHOP_OWNER", "SERVICE_ADVISOR", "TECHNICIAN"] },
   { name: "Customers", href: "/customers", icon: Users, roles: ["SHOP_OWNER", "SERVICE_ADVISOR"] },
   { name: "Inventory", href: "/inventory", icon: Package, roles: ["SHOP_OWNER"] },
