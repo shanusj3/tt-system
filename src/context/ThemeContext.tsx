@@ -38,11 +38,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  // Prevent hydration mismatch by not rendering theme-specific classes until mounted
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
+  // We always return the Provider so that useTheme() never fails.
+  // The 'mounted' check logic is handled via useEffect for DOM manipulations.
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
