@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase';
 import { FirebaseErrorListener } from '@/components/FirebaseErrorListener';
+import { RoleProvider } from '@/context/RoleContext';
 
 export const metadata: Metadata = {
   title: 'FixFlow SaaS - Service Management',
@@ -24,9 +25,11 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
         <FirebaseClientProvider>
-          <FirebaseErrorListener />
-          {children}
-          <Toaster />
+          <RoleProvider>
+            <FirebaseErrorListener />
+            {children}
+            <Toaster />
+          </RoleProvider>
         </FirebaseClientProvider>
       </body>
     </html>

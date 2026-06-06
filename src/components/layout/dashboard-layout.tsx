@@ -14,7 +14,8 @@ import {
   LogOut,
   Search,
   Bell,
-  Cpu
+  Cpu,
+  ChevronDown
 } from "lucide-react";
 import { 
   Sidebar, 
@@ -33,20 +34,31 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator
+} from "@/components/ui/dropdown-menu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRole, UserRole } from "@/context/RoleContext";
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Tickets", href: "/tickets", icon: Ticket },
-  { name: "Customers", href: "/customers", icon: Users },
-  { name: "Inventory", href: "/inventory", icon: Package },
-  { name: "Technicians", href: "/technicians", icon: Cpu },
-  { name: "Reports", href: "/reports", icon: BarChart3 },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: ["SUPER_ADMIN", "SHOP_OWNER", "SERVICE_ADVISOR", "TECHNICIAN"] },
+  { name: "Tickets", href: "/tickets", icon: Ticket, roles: ["SHOP_OWNER", "SERVICE_ADVISOR", "TECHNICIAN"] },
+  { name: "Customers", href: "/customers", icon: Users, roles: ["SHOP_OWNER", "SERVICE_ADVISOR"] },
+  { name: "Inventory", href: "/inventory", icon: Package, roles: ["SHOP_OWNER"] },
+  { name: "Technicians", href: "/technicians", icon: Cpu, roles: ["SHOP_OWNER"] },
+  { name: "Reports", href: "/reports", icon: BarChart3, roles: ["SHOP_OWNER"] },
 ];
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { role, setRole } = useRole();
+
+  const filteredNav = navigation.filter(item => item.roles.includes(role));
 
   return (
     <SidebarProvider>
@@ -62,7 +74,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">Menu</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {navigation.map((item) => (
+                {filteredNav.map((item) => (
                   <SidebarMenuItem key={item.name}>
                     <SidebarMenuButton 
                       asChild 
@@ -83,15 +95,30 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         <SidebarFooter className="border-t border-sidebar-border p-4">
           <SidebarMenu>
             <SidebarMenuItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <SidebarMenuButton tooltip="Switch Role">
+                    <UserCircle className="w-5 h-5" />
+                    <span className="flex-1 text-left truncate">
+                      {role.replace('_', ' ')}
+                    </span>
+                    <ChevronDown className="w-4 h-4 opacity-50" />
+                  </SidebarMenuButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent side="right" align="end" className="w-56">
+                  <div className="px-2 py-1.5 text-xs font-bold text-primary uppercase">Switch Preview Role</div>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => setRole('SUPER_ADMIN')}>Super Admin</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setRole('SHOP_OWNER')}>Shop Owner</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setRole('SERVICE_ADVISOR')}>Service Advisor</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setRole('TECHNICIAN')}>Technician</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
               <SidebarMenuButton tooltip="Settings">
                 <Settings className="w-5 h-5" />
                 <span>Settings</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Profile">
-                <UserCircle className="w-5 h-5" />
-                <span>FixMaster Pro</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
@@ -111,7 +138,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search tickets, customers..."
+                placeholder="Search..."
                 className="w-72 bg-secondary/50 pl-8 focus-visible:ring-primary"
               />
             </div>
