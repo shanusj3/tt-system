@@ -3,7 +3,8 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Smartphone, CheckCircle, Zap, Shield, ChevronRight } from "lucide-react";
+import { Smartphone, CheckCircle, Zap, Shield, ChevronRight, UserCircle } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function LandingPage() {
   return (
@@ -46,15 +47,38 @@ export default function LandingPage() {
             <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
               FixFlow is the all-in-one SaaS platform to manage tickets, technicians, inventory, and billing for mobile and laptop repair businesses.
             </p>
+            
+            <Card className="bg-secondary/20 border-primary/20 max-w-md">
+              <CardContent className="p-4 space-y-3">
+                <p className="text-xs font-bold uppercase text-primary flex items-center gap-2">
+                  <UserCircle className="w-4 h-4" /> Demo User Roles
+                </p>
+                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="p-2 bg-background/50 rounded border border-border">
+                    <span className="font-bold text-white block">Super Admin</span>
+                    Platform Control
+                  </div>
+                  <div className="p-2 bg-background/50 rounded border border-border">
+                    <span className="font-bold text-white block">Shop Owner</span>
+                    Full Shop Access
+                  </div>
+                  <div className="p-2 bg-background/50 rounded border border-border">
+                    <span className="font-bold text-white block">Advisor</span>
+                    Customer & Intake
+                  </div>
+                  <div className="p-2 bg-background/50 rounded border border-border">
+                    <span className="font-bold text-white block">Technician</span>
+                    Repair Queue
+                  </div>
+                </div>
+                <p className="text-[10px] text-muted-foreground italic">Use the role switcher in the dashboard to toggle views.</p>
+              </CardContent>
+            </Card>
+
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <Link href="/dashboard">
                 <Button className="h-14 px-8 bg-primary text-white hover:bg-primary/90 text-lg font-bold w-full sm:w-auto gap-2">
                   Launch Dashboard <ChevronRight className="w-5 h-5" />
-                </Button>
-              </Link>
-              <Link href="/portal">
-                <Button variant="outline" className="h-14 px-8 border-border hover:bg-white/5 text-lg font-bold w-full sm:w-auto">
-                  Customer Portal
                 </Button>
               </Link>
             </div>
@@ -69,48 +93,6 @@ export default function LandingPage() {
                 data-ai-hint="software dashboard"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-[#1C1D29] p-6 rounded-2xl border border-white/10 shadow-xl hidden md:block">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-3 bg-emerald-500/10 rounded-full">
-                  <CheckCircle className="w-6 h-6 text-emerald-500" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold">1,284 Tickets</p>
-                  <p className="text-[10px] text-muted-foreground">Processed this month</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-primary/10 rounded-full">
-                  <Shield className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold">99.9% Uptime</p>
-                  <p className="text-[10px] text-muted-foreground">Cloud Data Isolated</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Social Proof / Stats */}
-      <section className="py-20 border-y border-border/50 bg-white/2">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div>
-            <p className="text-4xl font-bold font-headline mb-2">500+</p>
-            <p className="text-muted-foreground text-sm uppercase tracking-widest">Shops onboarded</p>
-          </div>
-          <div>
-            <p className="text-4xl font-bold font-headline mb-2">1M+</p>
-            <p className="text-muted-foreground text-sm uppercase tracking-widest">Repairs tracked</p>
-          </div>
-          <div>
-            <p className="text-4xl font-bold font-headline mb-2">4.9/5</p>
-            <p className="text-muted-foreground text-sm uppercase tracking-widest">App Store rating</p>
-          </div>
-          <div>
-            <p className="text-4xl font-bold font-headline mb-2">AI-Powered</p>
-            <p className="text-muted-foreground text-sm uppercase tracking-widest">Diagnosis engine</p>
           </div>
         </div>
       </section>
@@ -120,12 +102,6 @@ export default function LandingPage() {
           <div className="flex items-center justify-center gap-2 font-headline font-bold text-3xl text-primary">
             <Smartphone className="w-10 h-10" />
             FixFlow
-          </div>
-          <p className="text-muted-foreground max-w-md mx-auto">The world's most advanced management platform for electronic repair businesses.</p>
-          <div className="flex justify-center gap-8 text-sm text-muted-foreground">
-            <Link href="#" className="hover:text-primary transition-colors">Terms</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Privacy</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Support</Link>
           </div>
           <p className="text-xs text-muted-foreground/50 pt-8">© 2024 FixFlow SaaS. All rights reserved.</p>
         </div>
