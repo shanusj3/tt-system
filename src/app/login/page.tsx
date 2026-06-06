@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Smartphone, Shield, Building2, UserCircle, Tool, Key } from "lucide-react";
+import { Smartphone, Shield, Building2, UserCircle, Wrench, Key } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -24,7 +24,7 @@ export default function LoginPage() {
     { role: "Super Admin", email: "admin@fixflow.com", icon: Shield, color: "text-primary" },
     { role: "Shop Owner", email: "owner@fixflow.com", icon: Building2, color: "text-emerald-500" },
     { role: "Advisor", email: "advisor@fixflow.com", icon: UserCircle, color: "text-accent" },
-    { role: "Technician", email: "tech@fixflow.com", icon: Tool, color: "text-amber-500" },
+    { role: "Technician", email: "tech@fixflow.com", icon: Wrench, color: "text-amber-500" },
   ];
 
   const quickLogin = (email: string) => {

@@ -11,7 +11,7 @@ import {
   Smartphone, 
   Clock, 
   User, 
-  Tool, 
+  Wrench, 
   Cpu, 
   Sparkles, 
   CheckCircle,
@@ -222,7 +222,7 @@ export default function TicketDetailsPage({ params }: { params: { id: string } }
                   <CardContent className="pt-6">
                     <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary before:via-secondary before:to-transparent">
                       {[
-                        { title: 'Status changed to In Progress', user: 'Alex Smith', time: '2 hours ago', icon: Tool },
+                        { title: 'Status changed to In Progress', user: 'Alex Smith', time: '2 hours ago', icon: Wrench },
                         { title: 'AI Diagnosis Run', user: 'System (AI)', time: '3 hours ago', icon: Sparkles },
                         { title: 'Assigned to Technician', user: 'Admin', time: '4 hours ago', icon: User },
                         { title: 'Ticket Created', user: 'Service Advisor', time: 'Yesterday', icon: FileText },
@@ -317,7 +317,7 @@ export default function TicketDetailsPage({ params }: { params: { id: string } }
             <Card className="bg-card/50">
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <Tool className="h-5 w-5 text-primary" />
+                  <Wrench className="h-5 w-5 text-primary" />
                   Assignment
                 </CardTitle>
               </CardHeader>

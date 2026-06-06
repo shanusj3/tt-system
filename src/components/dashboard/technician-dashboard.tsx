@@ -5,12 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { 
-  Tool, 
+  Wrench, 
   Clock, 
   CheckCircle2, 
   AlertCircle, 
   Smartphone, 
-  Wrench, 
   Cpu, 
   MessageSquare,
   Sparkles,
@@ -33,7 +32,7 @@ export function TechnicianDashboard() {
         <Card className="bg-card/50">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Assigned to Me</CardTitle>
-            <Tool className="h-4 w-4 text-primary" />
+            <Wrench className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">12</div>
