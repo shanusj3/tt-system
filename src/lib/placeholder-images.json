@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-repair",
+      "description": "Professional technician repairing a smartphone",
+      "imageUrl": "https://picsum.photos/seed/fixflow1/1200/800",
+      "imageHint": "phone repair"
+    },
+    {
+      "id": "laptop-parts",
+      "description": "Organized laptop components and tools",
+      "imageUrl": "https://picsum.photos/seed/fixflow2/800/600",
+      "imageHint": "laptop repair"
+    },
+    {
+      "id": "tech-workspace",
+      "description": "Modern clean repair workshop",
+      "imageUrl": "https://picsum.photos/seed/fixflow3/800/600",
+      "imageHint": "electronics lab"
+    }
+  ]
 }
