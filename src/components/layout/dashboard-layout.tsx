@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -16,7 +15,9 @@ import {
   Bell,
   Cpu,
   ChevronDown,
-  Building2
+  Building2,
+  Sun,
+  Moon
 } from "lucide-react";
 import { 
   Sidebar, 
@@ -45,6 +46,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useRole } from "@/context/RoleContext";
+import { useTheme } from "@/context/ThemeContext";
 import { signOut } from "firebase/auth";
 import { useAuth } from "@/firebase";
 
@@ -62,6 +64,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { role, setRole } = useRole();
+  const { theme, toggleTheme } = useTheme();
   const auth = useAuth();
 
   const filteredNav = navigation.filter(item => item.roles.includes(role));
@@ -163,6 +166,14 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="flex items-center gap-4">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={toggleTheme}
+              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            >
+              {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+            </Button>
             <Button variant="ghost" size="icon" className="relative">
               <Bell className="h-5 w-5" />
               <span className="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-primary" />
