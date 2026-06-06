@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -28,13 +27,13 @@ import {
 import { Badge } from "@/components/ui/badge";
 
 const revenueData = [
-  { name: 'Mon', revenue: 2400 },
-  { name: 'Tue', revenue: 1398 },
-  { name: 'Wed', revenue: 4800 },
-  { name: 'Thu', revenue: 3908 },
-  { name: 'Fri', revenue: 6800 },
-  { name: 'Sat', revenue: 5200 },
-  { name: 'Sun', revenue: 3100 },
+  { name: 'Mon', revenue: 24000 },
+  { name: 'Tue', revenue: 13980 },
+  { name: 'Wed', revenue: 48000 },
+  { name: 'Thu', revenue: 39080 },
+  { name: 'Fri', revenue: 68000 },
+  { name: 'Sat', revenue: 52000 },
+  { name: 'Sun', revenue: 31000 },
 ];
 
 export function ShopOwnerDashboard() {
@@ -47,7 +46,7 @@ export function ShopOwnerDashboard() {
             <DollarSign className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$28,450</div>
+            <div className="text-2xl font-bold">₹2,84,500</div>
             <p className="text-xs text-emerald-500 mt-1 flex items-center gap-1">
               <TrendingUp className="w-3 h-3" /> +12.5% vs last month
             </p>
@@ -79,7 +78,7 @@ export function ShopOwnerDashboard() {
             <Clock className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$3,420</div>
+            <div className="text-2xl font-bold">₹34,200</div>
             <p className="text-xs text-muted-foreground mt-1">12 tickets waiting collection</p>
           </CardContent>
         </Card>

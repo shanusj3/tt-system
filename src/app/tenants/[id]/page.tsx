@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -38,7 +37,7 @@ export default function TenantDetailPage({ params }: { params: { id: string } })
     phone: '+1 555-0001',
     address: '742 Evergreen Terrace, Springfield, US',
     gst: '22AAAAA0000A1Z5',
-    mrr: 199.00,
+    mrr: 19900.00,
     totalTickets: 2450,
     activeUsers: 8,
     storageUsed: '1.2 GB'
@@ -78,7 +77,7 @@ export default function TenantDetailPage({ params }: { params: { id: string } })
                   <CardTitle className="text-xs font-medium text-muted-foreground uppercase">Revenue Contribution</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">${tenant.mrr}/mo</div>
+                  <div className="text-2xl font-bold">₹{tenant.mrr.toLocaleString()}/mo</div>
                   <p className="text-xs text-emerald-500 mt-1 flex items-center gap-1">
                     <TrendingUp className="w-3 h-3" /> Paid Annually
                   </p>

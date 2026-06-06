@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -77,7 +76,7 @@ export function SuperAdminDashboard() {
             <TrendingUp className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$42,850</div>
+            <div className="text-2xl font-bold">₹4,28,500</div>
             <p className="text-xs text-muted-foreground">Monthly Recurring Revenue</p>
           </CardContent>
         </Card>
@@ -152,9 +151,9 @@ export function SuperAdminDashboard() {
           <CardContent>
             <div className="space-y-3">
               {[
-                { name: "City Electronics", date: "Tomorrow", amount: "$199" },
-                { name: "Repair Ninja", date: "In 3 days", amount: "$49" },
-                { name: "Smart Fix", date: "In 5 days", amount: "$99" },
+                { name: "City Electronics", date: "Tomorrow", amount: "₹19,900" },
+                { name: "Repair Ninja", date: "In 3 days", amount: "₹4,900" },
+                { name: "Smart Fix", date: "In 5 days", amount: "₹9,900" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center justify-between p-3 bg-amber-500/5 rounded-lg border border-amber-500/10">
                   <div>

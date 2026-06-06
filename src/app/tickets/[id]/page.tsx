@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -141,7 +140,7 @@ export default function TicketDetailsPage({ params }: { params: { id: string } }
                   </div>
                   <CardHeader>
                     <CardTitle className="text-lg">Symptoms & Notes</CardTitle>
-                    <CardDescription>Reported by customer and technician.</CardDescription>
+                    <CardTitle className="text-sm font-normal text-muted-foreground">Reported by customer and technician.</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="p-4 rounded-lg bg-secondary/30">
@@ -205,7 +204,7 @@ export default function TicketDetailsPage({ params }: { params: { id: string } }
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-sm font-bold">$249.00</p>
+                          <p className="text-sm font-bold">₹24,900</p>
                           <p className="text-[10px] text-emerald-500">In Stock</p>
                         </div>
                       </div>
@@ -251,28 +250,28 @@ export default function TicketDetailsPage({ params }: { params: { id: string } }
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Display Panel (OLED)</span>
-                        <span>$249.00</span>
+                        <span>₹24,900</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Waterproof Seal</span>
-                        <span>$15.00</span>
+                        <span>₹1,500</span>
                       </div>
                       <div className="flex justify-between text-sm font-medium pt-2 border-t">
                         <span>Total Parts</span>
-                        <span>$264.00</span>
+                        <span>₹26,400</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Labor Charges</span>
-                        <span>$65.00</span>
+                        <span>₹6,500</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">GST (18%)</span>
-                        <span>$59.22</span>
+                        <span>₹5,922</span>
                       </div>
                     </div>
                     <div className="flex justify-between items-center pt-4 border-t border-primary/30">
                       <p className="text-lg font-bold">Estimated Total</p>
-                      <p className="text-2xl font-bold text-primary">$388.22</p>
+                      <p className="text-2xl font-bold text-primary">₹38,822</p>
                     </div>
                     <div className="flex gap-2">
                       <Button className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white gap-2">

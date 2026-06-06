@@ -1,4 +1,3 @@
-
 "use client";
 
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
@@ -24,12 +23,12 @@ import {
 } from "lucide-react";
 
 const inventory = [
-  { id: 'SKU-001', name: 'iPhone 13 Pro OLED Display', category: 'Screens', stock: 2, price: 249.00, status: 'Low Stock' },
-  { id: 'SKU-002', name: 'MacBook Air M2 Battery', category: 'Batteries', stock: 1, price: 89.00, status: 'Critical' },
-  { id: 'SKU-003', name: 'USB-C Charging Port (Generic)', category: 'IC Components', stock: 45, price: 5.50, status: 'In Stock' },
-  { id: 'SKU-004', name: 'iPhone 12 Back Glass', category: 'Housing', stock: 12, price: 35.00, status: 'In Stock' },
-  { id: 'SKU-005', name: 'Samsung S22 Ultra Digitizer', category: 'Screens', stock: 5, price: 185.00, status: 'In Stock' },
-  { id: 'SKU-006', name: 'Laptop Thermal Paste', category: 'Consumables', stock: 8, price: 12.00, status: 'Low Stock' },
+  { id: 'SKU-001', name: 'iPhone 13 Pro OLED Display', category: 'Screens', stock: 2, price: 24900.00, status: 'Low Stock' },
+  { id: 'SKU-002', name: 'MacBook Air M2 Battery', category: 'Batteries', stock: 1, price: 8900.00, status: 'Critical' },
+  { id: 'SKU-003', name: 'USB-C Charging Port (Generic)', category: 'IC Components', stock: 45, price: 550.00, status: 'In Stock' },
+  { id: 'SKU-004', name: 'iPhone 12 Back Glass', category: 'Housing', stock: 12, price: 3500.00, status: 'In Stock' },
+  { id: 'SKU-005', name: 'Samsung S22 Ultra Digitizer', category: 'Screens', stock: 5, price: 18500.00, status: 'In Stock' },
+  { id: 'SKU-006', name: 'Laptop Thermal Paste', category: 'Consumables', stock: 8, price: 1200.00, status: 'Low Stock' },
 ];
 
 const statusColors: any = {
@@ -82,7 +81,7 @@ export default function InventoryPage() {
             </div>
             <div>
               <p className="text-xs text-muted-foreground uppercase">Inventory Value</p>
-              <p className="text-2xl font-bold">$12,450</p>
+              <p className="text-2xl font-bold">₹12,45,000</p>
             </div>
           </div>
         </div>
@@ -114,7 +113,7 @@ export default function InventoryPage() {
                   <TableCell className="font-medium">{item.name}</TableCell>
                   <TableCell className="text-sm">{item.category}</TableCell>
                   <TableCell className="font-bold">{item.stock}</TableCell>
-                  <TableCell>${item.price.toFixed(2)}</TableCell>
+                  <TableCell>₹{item.price.toLocaleString()}</TableCell>
                   <TableCell>
                     <Badge variant="outline" className={statusColors[item.status]}>
                       {item.status}

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -106,9 +105,9 @@ export function AdvisorDashboard() {
             <CardContent>
               <div className="space-y-3">
                 {[
-                  { device: "iPhone 12", customer: "Sarah Smith", phone: "555-0123", amount: "$120" },
-                  { device: "MacBook Pro", customer: "Kevin Hart", phone: "555-9921", amount: "$380" },
-                  { device: "Google Pixel 6", customer: "Ray Allen", phone: "555-8842", amount: "$85" },
+                  { device: "iPhone 12", customer: "Sarah Smith", phone: "555-0123", amount: "₹1,200" },
+                  { device: "MacBook Pro", customer: "Kevin Hart", phone: "555-9921", amount: "₹3,800" },
+                  { device: "Google Pixel 6", customer: "Ray Allen", phone: "555-8842", amount: "₹850" },
                 ].map((item, idx) => (
                   <div key={idx} className="flex flex-col p-3 bg-emerald-500/5 rounded-lg border border-emerald-500/10">
                     <div className="flex justify-between items-start">

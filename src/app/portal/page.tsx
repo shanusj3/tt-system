@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -6,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Smartphone, Search, CheckCircle2, Clock, Truck, ShieldCheck, Download, CreditCard } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 
 export default function CustomerPortal() {
@@ -115,7 +115,7 @@ export default function CustomerPortal() {
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Estimated Cost</span>
-                        <span className="font-bold text-xl">$388.22</span>
+                        <span className="font-bold text-xl">₹3,882</span>
                       </div>
                     </div>
                     <Button className="w-full bg-primary text-white font-bold" disabled>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -34,13 +33,13 @@ import { analyzeBusinessPerformance } from "@/ai/flows/business-performance-repo
 import { useToast } from "@/hooks/use-toast";
 
 const revenueData = [
-  { name: 'Mon', revenue: 2400 },
-  { name: 'Tue', revenue: 1398 },
-  { name: 'Wed', revenue: 4800 },
-  { name: 'Thu', revenue: 3908 },
-  { name: 'Fri', revenue: 6800 },
-  { name: 'Sat', revenue: 5200 },
-  { name: 'Sun', revenue: 3100 },
+  { name: 'Mon', revenue: 24000 },
+  { name: 'Tue', revenue: 13980 },
+  { name: 'Wed', revenue: 48000 },
+  { name: 'Thu', revenue: 39080 },
+  { name: 'Fri', revenue: 68000 },
+  { name: 'Sat', revenue: 52000 },
+  { name: 'Sun', revenue: 31000 },
 ];
 
 const categoryData = [
@@ -63,8 +62,8 @@ export default function ReportsPage() {
         totalTickets: 245,
         openTickets: 42,
         completedTickets: 203,
-        revenue: 28450,
-        pendingPayments: 3420,
+        revenue: 284500,
+        pendingPayments: 34200,
         technicianPerformance: [
           { name: "Alex Smith", completedTickets: 42, averageResolutionTime: 2.4, pendingTickets: 3 },
           { name: "Sarah Connor", completedTickets: 38, averageResolutionTime: 1.8, pendingTickets: 2 }
@@ -128,7 +127,7 @@ export default function ReportsPage() {
               <CardTitle className="text-xs font-medium text-muted-foreground uppercase">Revenue</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">$28,450</div>
+              <div className="text-2xl font-bold">₹2,84,500</div>
               <p className="text-xs text-emerald-500 mt-1 flex items-center gap-1">
                 <TrendingUp className="w-3 h-3" /> +12.5%
               </p>
@@ -139,7 +138,7 @@ export default function ReportsPage() {
               <CardTitle className="text-xs font-medium text-muted-foreground uppercase">Avg. Ticket Value</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">$140</div>
+              <div className="text-2xl font-bold">₹1,400</div>
               <p className="text-xs text-muted-foreground mt-1">Based on last 30 days</p>
             </CardContent>
           </Card>

@@ -58,8 +58,8 @@ Business Performance Data:
 Total Tickets: {{{totalTickets}}}
 Open Tickets: {{{openTickets}}}
 Completed Tickets: {{{completedTickets}}}
-Revenue: $P{{{revenue}}}
-Pending Payments: $P{{{pendingPayments}}}
+Revenue: ₹{{{revenue}}}
+Pending Payments: ₹{{{pendingPayments}}}
 
 Technician Performance:
 {{#each technicianPerformance}}
